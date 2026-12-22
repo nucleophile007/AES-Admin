@@ -31,6 +31,7 @@ interface Testimonial {
   updatedAt: string
   submittedAt: string | null
   studentName: string | null
+  title: string | null
   grade: string | null
   school: string | null
   programs: string[]
@@ -181,6 +182,7 @@ export default function TestimonialsPage() {
     setEditingTestimonial(testimonial)
     setEditFormData({
       content: testimonial.content || '',
+      title: testimonial.title || '',
       authorName: testimonial.authorName || '',
       authorType: testimonial.authorType || 'student',
       studentName: testimonial.studentName || '',
@@ -216,6 +218,7 @@ export default function TestimonialsPage() {
       const updatePayload: any = {
         testimonialId: editingTestimonial.id,
         content: editFormData.content,
+        title: editFormData.title.trim() || null,
         authorName: editFormData.authorName,
         authorType: editFormData.authorType,
         studentName: editFormData.studentName,
@@ -468,6 +471,9 @@ export default function TestimonialsPage() {
                           {t.submittedAt && <> · {new Date(t.submittedAt).toLocaleDateString('en-US', { month: 'short', day: 'numeric', year: 'numeric' })}</>}
                           {!open && <span className="text-subtle"> · {sections.length} {sections.length === 1 ? 'section' : 'sections'}</span>}
                         </p>
+                        {t.title?.trim() && (
+                          <p className="mt-1.5 line-clamp-2 text-sm font-medium text-ink">{t.title.trim()}</p>
+                        )}
                         {t.programs?.length > 0 && (
                           <div className="mt-2 flex flex-wrap gap-1.5">
                             {t.programs.map((program, idx) => <Badge key={idx} tone="brand">{program}</Badge>)}
@@ -640,17 +646,28 @@ export default function TestimonialsPage() {
                   <h4 className="mb-3 text-sm font-semibold text-ink">Content</h4>
                   <div className="space-y-4">
                     <label className={labelClass}>
+                      Student journey title
+                      <input
+                        type="text"
+                        value={editFormData.title}
+                        onChange={(e) => setEditFormData({ ...editFormData, title: e.target.value })}
+                        placeholder="e.g., Finding confidence in physics"
+                        className={fieldClass}
+                      />
+                      <span className="font-normal text-subtle">Shown as the heading above the before and after story.</span>
+                    </label>
+                    <label className={labelClass}>
                       Experience description <span className="text-rose-600">*</span>
                       <textarea value={editFormData.content} onChange={(e) => setEditFormData({ ...editFormData, content: e.target.value })} rows={4} className={areaClass} required />
                     </label>
                     <div className="grid grid-cols-1 gap-4 md:grid-cols-2">
                       <label className={labelClass}>
                         Before expectations
-                        <textarea value={editFormData.beforeExpectations} onChange={(e) => setEditFormData({ ...editFormData, beforeExpectations: e.target.value })} rows={3} className={areaClass} />
+                        <textarea value={editFormData.beforeExpectations} onChange={(e) => setEditFormData({ ...editFormData, beforeExpectations: e.target.value })} rows={3} className={cx(areaClass, 'border-amber-200 bg-yellow-50 focus:border-amber-300 focus:ring-amber-100')} />
                       </label>
                       <label className={labelClass}>
                         After changes
-                        <textarea value={editFormData.afterChanges} onChange={(e) => setEditFormData({ ...editFormData, afterChanges: e.target.value })} rows={3} className={areaClass} />
+                        <textarea value={editFormData.afterChanges} onChange={(e) => setEditFormData({ ...editFormData, afterChanges: e.target.value })} rows={3} className={cx(areaClass, 'border-sky-200 bg-sky-50 focus:border-sky-300 focus:ring-sky-100')} />
                       </label>
                     </div>
                     <label className={labelClass}>

@@ -152,7 +152,7 @@ async function renderCarouselCard(
   const headlineLines = wrapText(
     ctx,
     draft.headline || "Your event title",
-    620,
+    720,
     3
   )
   let y = 150
@@ -166,7 +166,7 @@ async function renderCarouselCard(
     y += 8
     ctx.fillStyle = "rgba(255,255,255,0.72)"
     ctx.font = "400 24px system-ui, -apple-system, Segoe UI, sans-serif"
-    const subLines = wrapText(ctx, draft.subtitle, 600, 2)
+    const subLines = wrapText(ctx, draft.subtitle, 520, 2)
     for (const line of subLines) {
       ctx.fillText(line, 64, y)
       y += 34
@@ -184,7 +184,7 @@ async function renderCarouselCard(
       ctx.arc(78, y - 6, 5, 0, Math.PI * 2)
       ctx.fill()
       ctx.fillStyle = "rgba(255,255,255,0.88)"
-      const pointLines = wrapText(ctx, point, 560, 2)
+      const pointLines = wrapText(ctx, point, 460, 2)
       for (let i = 0; i < pointLines.length; i++) {
         ctx.fillText(pointLines[i], 96, y + i * 28)
       }
@@ -458,7 +458,7 @@ export default function EventCarouselComposer({
       </div>
 
       {mode === "compose" ? (
-        <div className="grid gap-6 lg:grid-cols-[minmax(0,1fr)_minmax(280px,420px)]">
+        <div className="grid gap-6 lg:grid-cols-[minmax(0,1fr)_minmax(180px,240px)]">
           {/* Controls */}
           <div className="space-y-5">
             <div>
@@ -655,7 +655,7 @@ export default function EventCarouselComposer({
           </div>
 
           {/* Live preview */}
-          <div className="space-y-3">
+          <div className="w-full max-w-[240px] space-y-3 lg:justify-self-end">
             <div className="flex items-center justify-between text-xs text-muted">
               <span className="font-medium text-ink-soft">Live preview</span>
               <span className="rounded-full bg-surface-muted px-2 py-0.5 font-mono">

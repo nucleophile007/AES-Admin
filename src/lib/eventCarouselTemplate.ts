@@ -76,7 +76,7 @@ export function getCarouselPerson(id: EventCarouselPersonId): EventCarouselPerso
 
 /** Soft limit so text fits the fixed canvas without overflow */
 export const CAROUSEL_LIMITS = {
-  headline: 56,
+  headline: 72,
   subtitle: 90,
   point: 72,
   maxPoints: 4,
