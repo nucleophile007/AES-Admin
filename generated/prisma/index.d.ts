@@ -31631,6 +31631,7 @@ export namespace Prisma {
   export type TestimonialMinAggregateOutputType = {
     id: number | null
     studentId: number | null
+    title: string | null
     content: string | null
     authorType: string | null
     authorName: string | null
@@ -31660,6 +31661,7 @@ export namespace Prisma {
   export type TestimonialMaxAggregateOutputType = {
     id: number | null
     studentId: number | null
+    title: string | null
     content: string | null
     authorType: string | null
     authorName: string | null
@@ -31689,6 +31691,7 @@ export namespace Prisma {
   export type TestimonialCountAggregateOutputType = {
     id: number
     studentId: number
+    title: number
     content: number
     authorType: number
     authorName: number
@@ -31733,6 +31736,7 @@ export namespace Prisma {
   export type TestimonialMinAggregateInputType = {
     id?: true
     studentId?: true
+    title?: true
     content?: true
     authorType?: true
     authorName?: true
@@ -31762,6 +31766,7 @@ export namespace Prisma {
   export type TestimonialMaxAggregateInputType = {
     id?: true
     studentId?: true
+    title?: true
     content?: true
     authorType?: true
     authorName?: true
@@ -31791,6 +31796,7 @@ export namespace Prisma {
   export type TestimonialCountAggregateInputType = {
     id?: true
     studentId?: true
+    title?: true
     content?: true
     authorType?: true
     authorName?: true
@@ -31908,6 +31914,7 @@ export namespace Prisma {
   export type TestimonialGroupByOutputType = {
     id: number
     studentId: number | null
+    title: string | null
     content: string | null
     authorType: string | null
     authorName: string | null
@@ -31957,6 +31964,7 @@ export namespace Prisma {
   export type TestimonialSelect<ExtArgs extends $Extensions.InternalArgs = $Extensions.DefaultArgs> = $Extensions.GetSelect<{
     id?: boolean
     studentId?: boolean
+    title?: boolean
     content?: boolean
     authorType?: boolean
     authorName?: boolean
@@ -31988,6 +31996,7 @@ export namespace Prisma {
   export type TestimonialSelectCreateManyAndReturn<ExtArgs extends $Extensions.InternalArgs = $Extensions.DefaultArgs> = $Extensions.GetSelect<{
     id?: boolean
     studentId?: boolean
+    title?: boolean
     content?: boolean
     authorType?: boolean
     authorName?: boolean
@@ -32019,6 +32028,7 @@ export namespace Prisma {
   export type TestimonialSelectUpdateManyAndReturn<ExtArgs extends $Extensions.InternalArgs = $Extensions.DefaultArgs> = $Extensions.GetSelect<{
     id?: boolean
     studentId?: boolean
+    title?: boolean
     content?: boolean
     authorType?: boolean
     authorName?: boolean
@@ -32050,6 +32060,7 @@ export namespace Prisma {
   export type TestimonialSelectScalar = {
     id?: boolean
     studentId?: boolean
+    title?: boolean
     content?: boolean
     authorType?: boolean
     authorName?: boolean
@@ -32077,7 +32088,7 @@ export namespace Prisma {
     beforeExpectations?: boolean
   }
 
-  export type TestimonialOmit<ExtArgs extends $Extensions.InternalArgs = $Extensions.DefaultArgs> = $Extensions.GetOmit<"id" | "studentId" | "content" | "authorType" | "authorName" | "isApproved" | "isVisible" | "createdAt" | "updatedAt" | "videoLink" | "beforeAfterApproved" | "consentToFeature" | "contentApproved" | "experienceDescription" | "grade" | "programs" | "programsApproved" | "rating" | "ratingApproved" | "school" | "studentInfo" | "studentName" | "submittedAt" | "successStory" | "successStoryApproved" | "afterChanges" | "beforeExpectations", ExtArgs["result"]["testimonial"]>
+  export type TestimonialOmit<ExtArgs extends $Extensions.InternalArgs = $Extensions.DefaultArgs> = $Extensions.GetOmit<"id" | "studentId" | "title" | "content" | "authorType" | "authorName" | "isApproved" | "isVisible" | "createdAt" | "updatedAt" | "videoLink" | "beforeAfterApproved" | "consentToFeature" | "contentApproved" | "experienceDescription" | "grade" | "programs" | "programsApproved" | "rating" | "ratingApproved" | "school" | "studentInfo" | "studentName" | "submittedAt" | "successStory" | "successStoryApproved" | "afterChanges" | "beforeExpectations", ExtArgs["result"]["testimonial"]>
   export type TestimonialInclude<ExtArgs extends $Extensions.InternalArgs = $Extensions.DefaultArgs> = {
     Student?: boolean | Testimonial$StudentArgs<ExtArgs>
   }
@@ -32096,6 +32107,7 @@ export namespace Prisma {
     scalars: $Extensions.GetPayloadResult<{
       id: number
       studentId: number | null
+      title: string | null
       content: string | null
       authorType: string | null
       authorName: string | null
@@ -32547,6 +32559,7 @@ export namespace Prisma {
   interface TestimonialFieldRefs {
     readonly id: FieldRef<"Testimonial", 'Int'>
     readonly studentId: FieldRef<"Testimonial", 'Int'>
+    readonly title: FieldRef<"Testimonial", 'String'>
     readonly content: FieldRef<"Testimonial", 'String'>
     readonly authorType: FieldRef<"Testimonial", 'String'>
     readonly authorName: FieldRef<"Testimonial", 'String'>
@@ -65445,6 +65458,7 @@ export namespace Prisma {
   export const TestimonialScalarFieldEnum: {
     id: 'id',
     studentId: 'studentId',
+    title: 'title',
     content: 'content',
     authorType: 'authorType',
     authorName: 'authorName',
@@ -68170,6 +68184,7 @@ export namespace Prisma {
     NOT?: TestimonialWhereInput | TestimonialWhereInput[]
     id?: IntFilter<"Testimonial"> | number
     studentId?: IntNullableFilter<"Testimonial"> | number | null
+    title?: StringNullableFilter<"Testimonial"> | string | null
     content?: StringNullableFilter<"Testimonial"> | string | null
     authorType?: StringNullableFilter<"Testimonial"> | string | null
     authorName?: StringNullableFilter<"Testimonial"> | string | null
@@ -68201,6 +68216,7 @@ export namespace Prisma {
   export type TestimonialOrderByWithRelationInput = {
     id?: SortOrder
     studentId?: SortOrderInput | SortOrder
+    title?: SortOrderInput | SortOrder
     content?: SortOrderInput | SortOrder
     authorType?: SortOrderInput | SortOrder
     authorName?: SortOrderInput | SortOrder
@@ -68235,6 +68251,7 @@ export namespace Prisma {
     OR?: TestimonialWhereInput[]
     NOT?: TestimonialWhereInput | TestimonialWhereInput[]
     studentId?: IntNullableFilter<"Testimonial"> | number | null
+    title?: StringNullableFilter<"Testimonial"> | string | null
     content?: StringNullableFilter<"Testimonial"> | string | null
     authorType?: StringNullableFilter<"Testimonial"> | string | null
     authorName?: StringNullableFilter<"Testimonial"> | string | null
@@ -68266,6 +68283,7 @@ export namespace Prisma {
   export type TestimonialOrderByWithAggregationInput = {
     id?: SortOrder
     studentId?: SortOrderInput | SortOrder
+    title?: SortOrderInput | SortOrder
     content?: SortOrderInput | SortOrder
     authorType?: SortOrderInput | SortOrder
     authorName?: SortOrderInput | SortOrder
@@ -68304,6 +68322,7 @@ export namespace Prisma {
     NOT?: TestimonialScalarWhereWithAggregatesInput | TestimonialScalarWhereWithAggregatesInput[]
     id?: IntWithAggregatesFilter<"Testimonial"> | number
     studentId?: IntNullableWithAggregatesFilter<"Testimonial"> | number | null
+    title?: StringNullableWithAggregatesFilter<"Testimonial"> | string | null
     content?: StringNullableWithAggregatesFilter<"Testimonial"> | string | null
     authorType?: StringNullableWithAggregatesFilter<"Testimonial"> | string | null
     authorName?: StringNullableWithAggregatesFilter<"Testimonial"> | string | null
@@ -73272,6 +73291,7 @@ export namespace Prisma {
   }
 
   export type TestimonialCreateInput = {
+    title?: string | null
     content?: string | null
     authorType?: string | null
     authorName?: string | null
@@ -73303,6 +73323,7 @@ export namespace Prisma {
   export type TestimonialUncheckedCreateInput = {
     id?: number
     studentId?: number | null
+    title?: string | null
     content?: string | null
     authorType?: string | null
     authorName?: string | null
@@ -73331,6 +73352,7 @@ export namespace Prisma {
   }
 
   export type TestimonialUpdateInput = {
+    title?: NullableStringFieldUpdateOperationsInput | string | null
     content?: NullableStringFieldUpdateOperationsInput | string | null
     authorType?: NullableStringFieldUpdateOperationsInput | string | null
     authorName?: NullableStringFieldUpdateOperationsInput | string | null
@@ -73362,6 +73384,7 @@ export namespace Prisma {
   export type TestimonialUncheckedUpdateInput = {
     id?: IntFieldUpdateOperationsInput | number
     studentId?: NullableIntFieldUpdateOperationsInput | number | null
+    title?: NullableStringFieldUpdateOperationsInput | string | null
     content?: NullableStringFieldUpdateOperationsInput | string | null
     authorType?: NullableStringFieldUpdateOperationsInput | string | null
     authorName?: NullableStringFieldUpdateOperationsInput | string | null
@@ -73392,6 +73415,7 @@ export namespace Prisma {
   export type TestimonialCreateManyInput = {
     id?: number
     studentId?: number | null
+    title?: string | null
     content?: string | null
     authorType?: string | null
     authorName?: string | null
@@ -73420,6 +73444,7 @@ export namespace Prisma {
   }
 
   export type TestimonialUpdateManyMutationInput = {
+    title?: NullableStringFieldUpdateOperationsInput | string | null
     content?: NullableStringFieldUpdateOperationsInput | string | null
     authorType?: NullableStringFieldUpdateOperationsInput | string | null
     authorName?: NullableStringFieldUpdateOperationsInput | string | null
@@ -73450,6 +73475,7 @@ export namespace Prisma {
   export type TestimonialUncheckedUpdateManyInput = {
     id?: IntFieldUpdateOperationsInput | number
     studentId?: NullableIntFieldUpdateOperationsInput | number | null
+    title?: NullableStringFieldUpdateOperationsInput | string | null
     content?: NullableStringFieldUpdateOperationsInput | string | null
     authorType?: NullableStringFieldUpdateOperationsInput | string | null
     authorName?: NullableStringFieldUpdateOperationsInput | string | null
@@ -78466,6 +78492,7 @@ export namespace Prisma {
   export type TestimonialCountOrderByAggregateInput = {
     id?: SortOrder
     studentId?: SortOrder
+    title?: SortOrder
     content?: SortOrder
     authorType?: SortOrder
     authorName?: SortOrder
@@ -78502,6 +78529,7 @@ export namespace Prisma {
   export type TestimonialMaxOrderByAggregateInput = {
     id?: SortOrder
     studentId?: SortOrder
+    title?: SortOrder
     content?: SortOrder
     authorType?: SortOrder
     authorName?: SortOrder
@@ -78531,6 +78559,7 @@ export namespace Prisma {
   export type TestimonialMinOrderByAggregateInput = {
     id?: SortOrder
     studentId?: SortOrder
+    title?: SortOrder
     content?: SortOrder
     authorType?: SortOrder
     authorName?: SortOrder
@@ -85983,6 +86012,7 @@ export namespace Prisma {
   }
 
   export type TestimonialCreateWithoutStudentInput = {
+    title?: string | null
     content?: string | null
     authorType?: string | null
     authorName?: string | null
@@ -86012,6 +86042,7 @@ export namespace Prisma {
 
   export type TestimonialUncheckedCreateWithoutStudentInput = {
     id?: number
+    title?: string | null
     content?: string | null
     authorType?: string | null
     authorName?: string | null
@@ -86548,6 +86579,7 @@ export namespace Prisma {
     NOT?: TestimonialScalarWhereInput | TestimonialScalarWhereInput[]
     id?: IntFilter<"Testimonial"> | number
     studentId?: IntNullableFilter<"Testimonial"> | number | null
+    title?: StringNullableFilter<"Testimonial"> | string | null
     content?: StringNullableFilter<"Testimonial"> | string | null
     authorType?: StringNullableFilter<"Testimonial"> | string | null
     authorName?: StringNullableFilter<"Testimonial"> | string | null
@@ -95921,6 +95953,7 @@ export namespace Prisma {
 
   export type TestimonialCreateManyStudentInput = {
     id?: number
+    title?: string | null
     content?: string | null
     authorType?: string | null
     authorName?: string | null
@@ -96688,6 +96721,7 @@ export namespace Prisma {
   }
 
   export type TestimonialUpdateWithoutStudentInput = {
+    title?: NullableStringFieldUpdateOperationsInput | string | null
     content?: NullableStringFieldUpdateOperationsInput | string | null
     authorType?: NullableStringFieldUpdateOperationsInput | string | null
     authorName?: NullableStringFieldUpdateOperationsInput | string | null
@@ -96717,6 +96751,7 @@ export namespace Prisma {
 
   export type TestimonialUncheckedUpdateWithoutStudentInput = {
     id?: IntFieldUpdateOperationsInput | number
+    title?: NullableStringFieldUpdateOperationsInput | string | null
     content?: NullableStringFieldUpdateOperationsInput | string | null
     authorType?: NullableStringFieldUpdateOperationsInput | string | null
     authorName?: NullableStringFieldUpdateOperationsInput | string | null
@@ -96746,6 +96781,7 @@ export namespace Prisma {
 
   export type TestimonialUncheckedUpdateManyWithoutStudentInput = {
     id?: IntFieldUpdateOperationsInput | number
+    title?: NullableStringFieldUpdateOperationsInput | string | null
     content?: NullableStringFieldUpdateOperationsInput | string | null
     authorType?: NullableStringFieldUpdateOperationsInput | string | null
     authorName?: NullableStringFieldUpdateOperationsInput | string | null

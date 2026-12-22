@@ -409,6 +409,7 @@ exports.Prisma.PaymentScalarFieldEnum = {
 exports.Prisma.TestimonialScalarFieldEnum = {
   id: 'id',
   studentId: 'studentId',
+  title: 'title',
   content: 'content',
   authorType: 'authorType',
   authorName: 'authorName',

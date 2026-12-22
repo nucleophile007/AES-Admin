@@ -398,6 +398,7 @@ model Payment {
 model Testimonial {
   id                    Int       @id @default(autoincrement())
   studentId             Int?
+  title                 String?
   content               String?
   authorType            String?
   authorName            String?
